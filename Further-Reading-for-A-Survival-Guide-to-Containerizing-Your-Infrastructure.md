@@ -1,15 +1,17 @@
 ##Troubleshooting your Minikube Setup
 
-On multiple occasions (both on OS X and linux) I ran into a problem where the docker daemon running in Minkube (running in a Virtualbox VM) had a lower API version than the client version contained in my local Docker installation. If you get the following error when you try switching to the minikube context with eval $(minikube docker-env),
+On multiple occasions (both on OS X and linux) I ran into a problem where the docker daemon running in Minkube (running in a Virtualbox VM) had a lower API version than the client version contained in my local Docker installation. If you get the following error when you try switching to the minikube context with eval $(minikube docker-env):
 
 ```
 Error response from daemon: client is newer than server (client API version: 1.23, server API version: 1.22)
 ```
 
-You’ll want to uninstall Docker locally and install an older version from the available releases (v1.11.2 worked for me). In this case, you’ll no longer have a docker engine running outside of your Minikube environment, so you may want to separately re-install the separate docker-machine. This will allow you to switch out of the minikube context with eval $(docker-machine env _machine_name_, isolating your GCP container images from your minikube container images.
+…you’ll want to uninstall Docker locally and install an older version from the [available releases](https://github.com/docker/docker/releases) (v1.11.2 worked for me). In this case, you’ll no longer have a docker engine running outside of your Minikube environment, so you may want to separately [re-install the separate docker-machine](https://github.com/docker/machine/releases). This will allow you to switch out of the minikube context with eval $(docker-machine env _machine_name_, isolating your GCP container images from your minikube container images.
 
 ##Script and Usage Info for Secrets and ConfigMaps
-For example, your input file would look like this:
+Run the script [(available here)](asdf) as follows:
+`python generate-vars.py prod.appname.json`
+where your input file is formatted as follows:
 ```
 # prod.appname.json
 {
