@@ -10,10 +10,10 @@ Error response from daemon: client is newer than server (client API version: 1.2
 
 ##Script and Usage Info for Secrets and ConfigMaps
 Run the script [(available here)](https://github.com/adcooley/containerize-code-files/blob/master/scripts/generate-secrets-and-configmaps.py) as follows:
-`python generate-vars.py prod.appname.json`
+`python generate-vars.py path_to_file.json`
 where your input file is formatted as follows:
 ```
-# prod.appname.json
+# Your env variables
 {
   "secrets": {
     "twitter-consumer-key": "my_twitter_secret",
