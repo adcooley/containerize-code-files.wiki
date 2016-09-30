@@ -25,9 +25,7 @@ where your input file is formatted as follows:
   }
 }
 ```
-and passed to the script with:
-python generate_secrets_and_congifmap.py -f prod.appname.json
-The two files are output into the working directory.
+Two files will be output to the working directory.
 ```
 # secrets.yaml 
 apiVersion: v1
@@ -54,7 +52,7 @@ You’ll need to create these two objects on Kubernetes. Make sure you are in th
 kubectl create -f config-map.yaml
 kubectl create -f secrets.yaml
 ```
-Then of course in your Deployment files, you need to specify which vars you want to include. If you were to run the below sample deployment file:
+Then of course in your Deployment files, you need to specify which vars you want to include. If you were to create the below sample deployment file:
 ```
 # sample-deployment.yaml
 apiVersion: extensions/v1beta1
@@ -84,8 +82,8 @@ spec:
                   name: secret.vars.config
                   key: twitter-consumer-key
 ```
-then run `kubectl logs config-secret-test[TAB]`, the output would be
+then run `kubectl logs config-secret-test[TAB]`, the output would show that the container does indeed have the desired environment variables set!
 ```
+# container logs
 myapp.com my_twitter_secret
 ```
-and FINALLY you’ll end up with the environment variables set for your container, which you can test by docker exec-ing into the container and running echo $SERVER_NAMEand echo $TWITTER_CONSUMER_KEY
